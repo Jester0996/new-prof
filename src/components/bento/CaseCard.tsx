@@ -3,7 +3,7 @@ import { gsap } from "gsap";
 import { ExternalLink } from "lucide-react";
 
 export function CaseCard() {
-  const cardRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLAnchorElement>(null); // ← Изменено с HTMLDivElement на HTMLAnchorElement
   const imageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -60,7 +60,7 @@ export function CaseCard() {
       target="_blank"
       rel="noopener noreferrer"
       className="bento-card col-span-2 row-span-1 p-0 overflow-hidden tilt-card float-animation-delay-1 opacity-0 group cursor-pointer block"
-      ref={cardRef}
+      ref={cardRef} // ← Теперь тип совпадает
     >
       <div className="relative h-full min-h-[200px]">
         {/* Background Image */}
